@@ -46,5 +46,12 @@ Besides the input tables and output directory, you can specify:
 
 Below is an example command:
 ```
-python -m grams.cli -i /workspace/sm-dev/grams/examples/misc/tables/{filename}.json -o /workspace/sm-dev/grams/examples/misc/test/{filename}/version.01.json -r
+cd <gram_repo>
+python -m grams.cli -r -i ./examples/misc/tables/{filename}.json -o ./examples/misc/test/{filename}/version.01.json
 ```
+
+### API
+
+GRAMS can also be used as a library. The starting point is the class GRAMS in the [main.py](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/main.py). The class takes three parameters: `data_dir`, `cfg`, and `proxy` that we have explained above in the CLI section. To annotate a table, we only need to pass a table to the function `annotate`.
+
+We created two Jupyter notebooks [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) and [semtab-medicine](https://github.com/usc-isi-i2/GRAMS/blob/master/examples/semtab2020_novartis/main.ipynb) demonstrating how to use GRAMS's API. The former notebook shows how to fetch table from a Wikipedia page and run GRAMS to annotate the table. The later notebook shows how to load tables from disk and annotate them with the help of GRAMS.
