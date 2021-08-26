@@ -65,6 +65,6 @@ GRAMS can also be used as a library. The starting point is the class GRAMS in th
 
 We created two Jupyter notebooks [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) and [semtab-medicine](https://github.com/usc-isi-i2/GRAMS/blob/master/examples/semtab2020_novartis/main.ipynb) demonstrating how to use GRAMS's API. The former notebook shows how to fetch table from a Wikipedia page and run GRAMS to annotate the table. The later notebook shows how to load tables from disk and annotate them with the help of GRAMS.
 
-Below is the screenshot of the second half of the [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) notebook. As the notebook uses Javascript to support data curation, if you open the notebook in Github, we can't see rendered results as it is rendered as just `<IPython.core.display.Javascript object>`.
+Below is the screenshot of the second half of the [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) notebook. As the notebook uses Javascript to support data curation, if we open the notebook in Github, we can't see rendered results as it is rendered as just `<IPython.core.display.Javascript object>`.
 
 ![screenshot of the demo notebook](https://raw.githubusercontent.com/usc-isi-i2/GRAMS/master/assets/demo-notebook-screenshot.png)
