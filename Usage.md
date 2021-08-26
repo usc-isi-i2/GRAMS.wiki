@@ -44,13 +44,20 @@ Besides the input tables and output directory, you can specify:
 * `-p` or `--proxy`: if enabled, we will send queries to the Wikidata service to retrieve entities that we do not found in the local databases.
 * `--cfg_file`: location of GRAMS's configuration (you can find an example [here](https://github.com/usc-isi-i2/GRAMS/blob/master/grams.yaml))
 
-Below is an example command:
+Here is an example:
 ```
 cd <gram_repo>
 python -m grams.cli -r \
-    -i ./examples/misc/tables/{filename}.json \
-    -o ./examples/misc/test/{filename}/version.01.json
+    -i ./examples/semtab2020_novartis/tables/{filename}.json \
+    -o /tmp/test/{filename}/version.01.json
 ```
+Output of a table from the command: 
+
+![predicted model](https://github.com/usc-isi-i2/GRAMS/raw/master/assets/sm-pred-E02EDD05.png)
+
+The correct semantic description:
+
+![gold model](https://github.com/usc-isi-i2/GRAMS/raw/master/assets/sm-gold-E02EDD05.png)
 
 ### API
 
