@@ -47,7 +47,9 @@ Besides the input tables and output directory, you can specify:
 Below is an example command:
 ```
 cd <gram_repo>
-python -m grams.cli -r -i ./examples/misc/tables/{filename}.json -o ./examples/misc/test/{filename}/version.01.json
+python -m grams.cli -r \
+    -i ./examples/misc/tables/{filename}.json \
+    -o ./examples/misc/test/{filename}/version.01.json
 ```
 
 ### API
