@@ -9,12 +9,13 @@ pip install -U sm-grams
 
 ### From Source (for development)
 
+We use [poetry](https://python-poetry.org/) to manage dependencies (`pip install poetry`)
+
 ```bash
 poetry install
+poetry build
 pip install dist/*.whl
 ```
-
-You can also consult the [Dockerfile](./Dockerfile) for guidance to install from scratch.
 
 ### Data for GRAMS
 
