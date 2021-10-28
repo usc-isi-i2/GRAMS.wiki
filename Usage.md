@@ -82,7 +82,7 @@ Note that a pair (`<row_index>`, `<col_index>`) don't have to be unique as each 
 
 #### Output format
 
-The JSON output file contains a list of `semantic_models`. Currently the list only has one item. The schema of a semantic model.
+The JSON output file contains a list of `semantic_models`. Currently, the list only has one item. Each item is a serialized graph of a semantic model following the Python class definition (see [here](https://github.com/binh-vu/sm/blob/62b28d645c8a6c72f44bef2dadbf0851c283b43a/sm/outputs/semantic_model.py#L300)). In particular, it is: `{"nodes": List<Node>, "edges": List<Edge>}`, where basic properties of an edge are `source`, `target` (ids of source & target nodes), `abs_uri` (uri of ontology predicate), and basic properties of a node is `id` and `label`. A column node also has `col_index` and a class node also has `abs_uri` denoting uri of the ontology class.
 
 ### API
 
