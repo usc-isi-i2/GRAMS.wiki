@@ -1,3 +1,7 @@
+### Table of Contents
+- [CLI](#cli)
+- [API](#api)
+
 ### CLI
 
 We can invoke GRAMS from command line by calling `grams` or `python -m grams.cli`. Run `grams --help` to see the following input options.
@@ -68,3 +72,4 @@ We created two Jupyter notebooks [demo](https://github.com/usc-isi-i2/GRAMS/blob
 Below is the screenshot of the second half of the [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) notebook. As the notebook uses Javascript to support data curation, if we open the notebook in Github, we can't see rendered results as it is rendered as just `<IPython.core.display.Javascript object>`.
 
 ![screenshot of the demo notebook](https://raw.githubusercontent.com/usc-isi-i2/GRAMS/master/assets/demo-notebook-screenshot.png)
+
