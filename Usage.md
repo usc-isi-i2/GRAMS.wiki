@@ -1,7 +1,3 @@
-### Table of Contents
-- [CLI](#cli)
-- [API](#api)
-
 ### CLI
 
 We can invoke GRAMS from command line by calling `grams` or `python -m grams.cli`. Run `grams --help` to see the following input options.
