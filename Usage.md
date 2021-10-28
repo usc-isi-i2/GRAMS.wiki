@@ -59,6 +59,31 @@ The correct semantic description:
 
 ![gold model](https://github.com/usc-isi-i2/GRAMS/raw/master/assets/sm-gold-E02EDD05.png)
 
+#### Input format
+
+The data structure of input table is specified in the [`grams.inputs.linked_table.LinkedTable`](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L17) class. An input can be loaded from JSON file, which properties are aligned with properties of the class (see the class definitions for the schema of JSON object), or can be loaded from a csv file containing table data and a tsv file containing links/entities associated with each cell in the table using the function [grams.inputs.linked_table.LinkedTable.from_csv_file](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L99).
+
+The csv file containing table data follows the common format: the first row is header and next rows are rows in the table. Below is an example:
+```
+col1, col2, col3
+row1-cell1,row1-cell2,row1-cell3
+row2-cell1,row2-cell2,row2-cell3
+...
+```
+
+The tsv file containing links/entities in the table has a simple format. Each row is `<row_index>\t<col_index>\t(<link>|(<entity_id>(\t<entity_id>)*))`, where:
+* `row_index` and `col_index` start from 0
+* `row_index` does not count the header of the table (i.e., skip the first row of `infile` if it's the header)
+* `(<link>|(<entity_id>(\t<entity_id>)*))` is either:
+    * `<link>` a json string encoding Link object and can be deserialized using `Link.from_dict` function
+    * or (<entity_id>(\t<entity_id>)*) a list of entity ids joined by `\t` tab character, each entity id can be a wikidata qnode id (e.g., Q414) or a full qnode uri (e.g., "http://www.wikidata.org/entity/Q414")
+
+Note that a pair (`<row_index>`, `<col_index>`) don't have to be unique as each cell in a table can have more than one link.
+
+#### Output format
+
+The JSON output file contains a list of `semantic_models`. Currently the list only has one item. The schema of a semantic model.
+
 ### API
 
 GRAMS can also be used as a library. The starting point is the class GRAMS in the [main.py](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/main.py). The class takes three parameters: `data_dir`, `cfg`, and `proxy` that we have explained above in the CLI section. To annotate a table, we only need to pass a table to the function `annotate`.
