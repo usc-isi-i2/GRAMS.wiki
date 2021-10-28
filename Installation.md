@@ -1,11 +1,11 @@
 
 ### From pip
 
-You need to have gcc in order to install `cityhash`
-
 ```bash
 pip install -U sm-grams
 ```
+
+If you encounter errors related to compilation. It's likely that you need to have gcc in order for pip to compile a dependency package `cityhash`.
 
 ### From Source (for development)
 
