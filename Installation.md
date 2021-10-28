@@ -1,6 +1,8 @@
 
 ### From pip
 
+Note: for this method, your python version must be *at least 3.8*
+
 ```bash
 pip install -U sm-grams
 ```
