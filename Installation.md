@@ -5,7 +5,7 @@
 pip install -U sm-grams
 ```
 
-If you encounter errors related to compilation. It's likely that you need to have gcc in order for pip to compile a dependency package `cityhash`.
+If you encounter errors related to compilation. It's likely that you need to have `gcc` in order for pip to compile a dependency package `cityhash`.
 
 ### From Source (for development)
 
@@ -16,6 +16,10 @@ poetry install
 poetry build
 pip install dist/*.whl
 ```
+
+### Docker container
+
+Checkout [Dockerfile](https://github.com/usc-isi-i2/GRAMS/blob/master/Dockerfile).
 
 ### Data for GRAMS
 
