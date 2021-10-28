@@ -86,11 +86,14 @@ The JSON output file contains a list of `semantic_models`. Currently, the list o
 
 ### API
 
-GRAMS can also be used as a library. The starting point is the class GRAMS in the [main.py](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/main.py). The class takes three parameters: `data_dir`, `cfg`, and `proxy` that we have explained above in the CLI section. To annotate a table, we only need to pass a table to the function `annotate`.
+GRAMS can also be used as a library. The starting point is the class GRAMS in the [main.py](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/main.py). The class takes three parameters: `data_dir`, `cfg`, and `proxy` that we have explained above in the CLI section. To annotate a table, we only need to pass a table to the function `annotate`. The function performs two steps as illustrated in the below image. You can found the code that construct the candidate graph (also sometimes called semantic graph) in two files: [`grams.algorithm.data_graph`](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/algorithm/data_graph.py) and [`grams.algorithm.semantic_graph`](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/algorithm/semantic_graph.py). The code to implement the last step can be found in [`grams.algorithm.psl_solver`](https://github.com/usc-isi-i2/GRAMS/blob/master/grams/algorithm/psl_solver.py).
+
+![approach](https://raw.githubusercontent.com/usc-isi-i2/GRAMS/master/assets/approach.png).
+
+#### Demo
 
 We created two Jupyter notebooks [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) and [semtab-medicine](https://github.com/usc-isi-i2/GRAMS/blob/master/examples/semtab2020_novartis/main.ipynb) demonstrating how to use GRAMS's API. The former notebook shows how to fetch table from a Wikipedia page and run GRAMS to annotate the table. The later notebook shows how to load tables from disk and annotate them with the help of GRAMS.
 
 Below is the screenshot of the second half of the [demo](https://github.com/usc-isi-i2/GRAMS/blob/master/demo.ipynb) notebook. As the notebook uses Javascript to support data curation, if we open the notebook in Github, we can't see rendered results as it is rendered as just `<IPython.core.display.Javascript object>`.
 
 ![screenshot of the demo notebook](https://raw.githubusercontent.com/usc-isi-i2/GRAMS/master/assets/demo-notebook-screenshot.png)
-
