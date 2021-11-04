@@ -76,7 +76,7 @@ The tsv file containing links/entities in the table has a simple format. Each ro
 * `row_index` does not count the header of the table (i.e., skip the first row of `infile` if it's the header)
 * `(<link>|(<entity_id>(\t<entity_id>)*))` is either:
     * `<link>` a json string encoding Link object and can be deserialized using `Link.from_dict` function
-    * or (<entity_id>(\t<entity_id>)*) a list of entity ids joined by `\t` tab character, each entity id can be a wikidata qnode id (e.g., Q414) or a full qnode uri (e.g., "http://www.wikidata.org/entity/Q414")
+    * or (<entity_id>(\t<entity_id>)*) a list of entity ids joined by `\t` tab character, each entity id can be a wikidata qnode id (e.g., Q414) or a full qnode uri (e.g., "http://www.wikidata.org/entity/Q414"). The first entity is considered as the correct entity of the cell, and the rest are considered as the candidate entities of the cell
 
 Note that a pair (`<row_index>`, `<col_index>`) don't have to be unique as each cell in a table can have more than one link.
 
