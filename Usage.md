@@ -48,7 +48,7 @@ Here is an [example](https://github.com/usc-isi-i2/GRAMS/tree/master/examples/se
 ```
 cd <gram_repo>
 python -m grams.cli -r \
-    -i ./examples/semtab2020_novartis/tables/{filename}.json \
+    -i ./examples/semtab2020_novartis/tables/{filename}.csv \
     -o /tmp/test/{filename}/version.01.json
 ```
 Output of a table from the command: 
@@ -61,7 +61,7 @@ The correct semantic description:
 
 #### Input format
 
-The data structure of input table is specified in the [`grams.inputs.linked_table.LinkedTable`](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L17) class. An input can be loaded from JSON file, which properties are aligned with properties of the class (see the class definitions for the schema of JSON object), or can be loaded from a csv file containing table data and a tsv file containing links/entities associated with each cell in the table using the function [grams.inputs.linked_table.LinkedTable.from_csv_file](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L99).
+The data structure of input table is specified in the [`grams.inputs.linked_table.LinkedTable`](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L17) class. An input can be loaded from JSON file, which properties are aligned with properties of the class (see the class definitions for the schema of JSON object), or can be loaded from a csv file containing table data and a tsv file containing links/entities associated with each cell in the table using the function [grams.inputs.linked_table.LinkedTable.from_csv_file](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L99). By default, if the tsv file (link file) is not provided, [grams.inputs.linked_table.LinkedTable.from_csv_file](https://github.com/usc-isi-i2/GRAMS/blob/f1b345b02d8ec07c235639eb0c59e63ebd153279/grams/inputs/linked_table.py#L99) will look for a file of same name in the same folder but ends with `.links.tsv`.
 
 The csv file containing table data follows the common format: the first row is header and next rows are rows in the table. Below is an example:
 ```
