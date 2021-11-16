@@ -43,11 +43,12 @@ Besides the input tables and output directory, you can specify:
 * `-d` or `--data_dir`: the directory to store Wikidata's data. You can download pre-built databases as mentioned in the installation guide to avoid sending queries to a remote Wikidata service.
 * `-p` or `--proxy`: if enabled, we will send queries to the Wikidata service to retrieve entities that we do not found in the local databases.
 * `--cfg_file`: location of GRAMS's configuration (you can find an example [here](https://github.com/usc-isi-i2/GRAMS/blob/master/grams.yaml))
+* `-r` or `--viz`: if enabled, we will visualize the output semantic model using [graphviz](https://graphviz.org/). You must have [`dot`](https://anaconda.org/anaconda/graphviz) available in your PATH to use this function.
 
 Here is an [example](https://github.com/usc-isi-i2/GRAMS/tree/master/examples/semtab2020_novartis):
 ```
 cd <gram_repo>
-python -m grams.cli -r -p \
+python -m grams.cli -p \
     -i ./examples/semtab2020_novartis/tables/{filename}.csv \
     -o /tmp/test/{filename}/version.01.json
 ```
