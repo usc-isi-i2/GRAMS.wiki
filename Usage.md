@@ -48,7 +48,7 @@ Besides the input tables and output directory, you can specify:
 Here is an [example](https://github.com/usc-isi-i2/GRAMS/tree/master/examples/semtab2020_novartis):
 ```
 cd <gram_repo>
-python -m grams.cli -p \
+python -m grams.cli -pv \
     -i ./examples/semtab2020_novartis/tables/{filename}.csv \
     -o /tmp/test/{filename}/version.01.json
 ```
